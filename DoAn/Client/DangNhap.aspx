@@ -144,10 +144,11 @@
 
                                     <div class="d-grid">
 
-                                        <asp:Button ID="btnDangNhap"
+                                       <asp:Button ID="btnDangNhap"
                                             runat="server"
                                             Text="Đăng Nhập"
-                                            CssClass="btn btn-success btn-lg fw-bold" />
+                                            CssClass="btn btn-success btn-lg fw-bold" 
+                                            OnClick="btnDangNhap_Click" />
 
                                     </div>
 

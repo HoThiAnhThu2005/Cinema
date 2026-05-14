@@ -1,223 +1,142 @@
 ﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="DoAn.Client.Site" %>
 
 <!DOCTYPE html>
-
 <html>
 <head runat="server">
-    <title>DZCinema</title>
+    <title>DZCinema - Trải nghiệm điện ảnh đỉnh cao</title>
     <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-        rel="stylesheet" />
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
-    </script>
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Font Awesome -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
-    <asp:ContentPlaceHolder ID="head"
-        runat="server">
-    </asp:ContentPlaceHolder>
-
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
 </head>
-
-<body>
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
     <form id="form1" runat="server">
         <!-- NAVBAR -->
-        <nav class="navbar navbar-expand-lg navbar-dark py-2" style="background-color: #000957;">
+        <nav class="navbar navbar-expand-lg navbar-dark py-3 shadow-sm" style="background-color: #000957;">
             <div class="container">
                 <a class="navbar-brand fs-3 fw-bold" href='<%= ResolveUrl("~/Client/TrangChu.aspx") %>'>
-                    <span class="text-warning">DZ</span>Cinema </a>
+                    <span class="text-warning">DZ</span>Cinema 
+                </a>
 
-                <button class="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#menu">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
                     <span class="navbar-toggler-icon"></span>
-
                 </button>
 
-                <div class="collapse navbar-collapse"
-                    id="menu">
+                <div class="collapse navbar-collapse" id="menu">
                     <ul class="navbar-nav mx-auto">
                         <li class="nav-item">
-                            <a class="nav-link text-light" href='<%= ResolveUrl("~/Client/TrangChu.aspx") %>'>Trang Chủ </a>
+                            <a class="nav-link text-light text-uppercase fw-bold" href='<%= ResolveUrl("~/Client/TrangChu.aspx") %>'>Trang Chủ </a>
                         </li>
-
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle text-light"
-                                href="#" data-bs-toggle="dropdown">Phim  </a>
-
+                            <a class="nav-link dropdown-toggle text-light text-uppercase fw-bold" href="#" data-bs-toggle="dropdown">Phim </a>
                             <ul class="dropdown-menu">
-                                <li>
-                                    <a class="dropdown-item" href='<%= ResolveUrl("~/Client/PhimDangChieu.aspx") %>'>Phim Đang Chiếu </a>
-                                </li>
-
-                                <li>
-                                    <a class="dropdown-item" href='<%= ResolveUrl("~/Client/PhimSapChieu.aspx") %>'>Phim Sắp Chiếu </a>
-                                </li>
+                                <li><a class="dropdown-item" href='<%= ResolveUrl("~/Client/PhimDangChieu.aspx") %>'>Phim Đang Chiếu</a></li>
+                                <li><a class="dropdown-item" href='<%= ResolveUrl("~/Client/PhimSapChieu.aspx") %>'>Phim Sắp Chiếu</a></li>
                             </ul>
                         </li>
-
                         <li class="nav-item">
-                            <a class="nav-link text-light" href='<%= ResolveUrl("~/Client/BaiViet.aspx") %>'>Bài Viết </a>
+                            <a class="nav-link text-light text-uppercase fw-bold" href='<%= ResolveUrl("~/Client/BaiViet.aspx") %>'>Bài Viết </a>
                         </li>
-
                         <li class="nav-item">
-                            <a class="nav-link text-light" href='<%= ResolveUrl("~/Client/About.aspx") %>'>Về Chúng Tôi </a>
+                            <a class="nav-link text-light text-uppercase fw-bold" href='<%= ResolveUrl("~/Client/About.aspx") %>'>Về Chúng Tôi </a>
                         </li>
+                    </ul>
+
+                    <!-- HIỂN THỊ TRẠNG THÁI ĐĂNG NHẬP -->
+                    <ul class="navbar-nav ms-auto">
+                        <!-- Trạng thái: Chưa Đăng Nhập -->
+                        <asp:PlaceHolder ID="phChuaDangNhap" runat="server">
+                            <li class="nav-item me-2">
+                                <a class="nav-link text-light" href='<%= ResolveUrl("~/Client/DangNhap.aspx") %>'>Đăng nhập</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-warning fw-bold px-4 rounded-pill" href='<%= ResolveUrl("~/Client/DangKy.aspx") %>'>Đăng ký</a>
+                            </li>
+                        </asp:PlaceHolder>
+
+                        <!-- Trạng thái: Đã Đăng Nhập -->
+                        <asp:PlaceHolder ID="phDaDangNhap" runat="server" Visible="false">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-warning fw-bold" href="#" data-bs-toggle="dropdown">
+                                    <i class="fa-regular fa-circle-user"></i> Xin chào, <asp:Literal ID="ltrTenKhach" runat="server"></asp:Literal>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <!-- Nút lịch sử này mình để link demo, sau này bạn có thể làm trang lịch sử nhé -->
+                                    <li><a class="dropdown-item" href='#'><i class="fa-solid fa-clock-rotate-left"></i> Lịch sử đặt vé</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger fw-bold" href='<%= ResolveUrl("~/DangXuat.aspx") %>'><i class="fa-solid fa-arrow-right-from-bracket"></i> Đăng xuất</a></li>
+                                </ul>
+                            </li>
+                        </asp:PlaceHolder>
                     </ul>
                 </div>
             </div>
         </nav>
 
-        <!-- NỘI DUNG TRANG -->
-        <asp:ContentPlaceHolder ID="MainContent"
-            runat="server">
-        </asp:ContentPlaceHolder>
+        <!-- NỘI DUNG TRANG (Sẽ tự động chèn vào giữa) -->
+        <main class="flex-grow-1">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+        </main>
 
         <!-- FOOTER -->
-        <footer class="text-white mt-5" style="background-color: #000957;">
-            <div class="container py-4">
-
-                <!-- Social Media -->
-                <section class="mb-4 text-center">
-
-                    <a class="btn btn-outline-light btn-floating m-1"
-                        href="https://facebook.com"
-                        target="_blank">
-
-                        <i class="fab fa-facebook-f"></i>
-
-                    </a>
-
-                    <a class="btn btn-outline-light btn-floating m-1"
-                        href="https://twitter.com"
-                        target="_blank">
-
-                        <i class="fab fa-twitter"></i>
-
-                    </a>
-
-                    <a class="btn btn-outline-light btn-floating m-1"
-                        href="https://instagram.com"
-                        target="_blank">
-
-                        <i class="fab fa-instagram"></i>
-
-                    </a>
-
-                    <a class="btn btn-outline-light btn-floating m-1"
-                        href="https://linkedin.com"
-                        target="_blank">
-
-                        <i class="fab fa-linkedin-in"></i>
-
-                    </a>
-
-                </section>
-
-                <!-- Newsletter -->
-                <section class="mb-4">
-
-
-                        <div class="row d-flex justify-content-center align-items-center">
-
-                            <div class="col-auto">
-
-                                <p class="mb-0 fw-bold text-light">
-                                    Đăng ký nhận thông tin mới
-                                </p>
-
-                            </div>
-
-                            <div class="col-md-5 col-12">
-
-                                <asp:TextBox ID="txtEmail"
-                                    runat="server"
-                                    CssClass="form-control"
-                                    placeholder="Nhập email của bạn">
-                                </asp:TextBox>
-
-                            </div>
-                            <div class="col-auto">
-                                <asp:Button ID="btnDangKy"
-                                    runat="server"
-                                    Text="Đăng ký"
-                                    CssClass="btn btn-outline-danger" />
-                            </div>
-                        </div>
-                </section>
-
-                <!-- Footer Info -->
-                <section>
-                    <div class="row text-start">
-                        <!-- Brand -->
-                        <div class="col-lg-3 col-md-6 mb-4">
-                            <h5 class="text-uppercase fw-bold mb-3 text-light">DZCinema </h5>
-
-                            <p class="text-light">
-                                Đặt vé xem phim dễ dàng, nhanh chóng với trải nghiệm tuyệt vời! </p>
-                        </div>
-                        <!-- Navigation -->
-                        <div class="col-lg-2 col-md-6 mb-4">
-                            <h6 class="fw-bold mb-3 text-light">Điều hướng  </h6>
-
-                            <ul class="list-unstyled">
-                                <li class="mb-2">
-                                    <a href="TrangChu.aspx"
-                                        class="text-white text-decoration-none">Trang chủ </a>
-                                </li>
-                                <li class="mb-2">
-                                    <a href="PhimDangChieu.aspx"
-                                        class="text-white text-decoration-none">Phim đang chiếu </a>
-                                </li>
-                                <li class="mb-2">
-                                    <a href="BaiViet.aspx" class="text-white text-decoration-none">Tin tức </a>
-                                </li>
-                                <li>
-                                    <a href="KhuyenMai.aspx" class="text-white text-decoration-none">Khuyến mãi </a>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- Support -->
-                        <div class="col-lg-2 col-md-6 mb-4">
-                            <h6 class="fw-bold mb-3 text-light">Hỗ trợ </h6>
-                            <ul class="list-unstyled">
-                                <li class="mb-2">
-                                    <a href="LienHe.aspx" class="text-white text-decoration-none">Liên hệ </a>
-                                </li>
-                                <li class="mb-2">
-                                    <a href="VeChungToi.aspx" class="text-white text-decoration-none">Về chúng tôi
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="ChinhSachBaoMat.aspx" class="text-white text-decoration-none">Chính sách bảo mật </a>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- Company -->
-                        <div class="col-lg-5 col-md-6 mb-4">
-                            <h6 class="fw-bold mb-3 text-light">Thông tin công ty </h6>
-                            <p class="text-light">
-                                CÔNG TY TNHH DZCINEMA 
-                                <br /> Số ĐKKD: 0317891234
-                    <br />  Nơi cấp: Sở Kế hoạch và Đầu tư Tp. Hồ Chí Minh
-                    <br /> Ngày đăng ký: 15/06/2021
-                    <br />  Địa chỉ: 836 Nguyễn Hữu Thọ, P.22, Q. Thanh Khê, Tp. Đà Nẵng
-
-                    <a href="https://www.google.com/maps/dir/?api=1&origin=My+Location&destination=16.0699,108.2446"
-                        class="text-info" target="_blank">Link map </a>
-                            </p>
+        <footer class="text-white mt-auto pt-5 pb-3" style="background-color: #000957;">
+            <div class="container">
+                <div class="row text-start mb-4">
+                    <!-- Brand -->
+                    <div class="col-lg-4 col-md-6 mb-4 pe-lg-5">
+                        <h4 class="text-uppercase fw-bold mb-3 text-warning">DZCinema</h4>
+                        <p class="text-light opacity-75 text-justify">
+                            DZCinema tự hào mang đến trải nghiệm điện ảnh đẳng cấp quốc tế với hệ thống rạp chiếu chuẩn Hollywood, âm thanh Dolby Atmos và dịch vụ hoàn hảo.
+                        </p>
+                        <div class="mt-4">
+                            <a class="btn btn-outline-light btn-floating m-1 rounded-circle" href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-outline-light btn-floating m-1 rounded-circle" href="#"><i class="fab fa-twitter"></i></a>
+                            <a class="btn btn-outline-light btn-floating m-1 rounded-circle" href="#"><i class="fab fa-instagram"></i></a>
+                            <a class="btn btn-outline-light btn-floating m-1 rounded-circle" href="#"><i class="fab fa-youtube"></i></a>
                         </div>
                     </div>
-                </section>
+                    
+                    <!-- Navigation -->
+                    <div class="col-lg-2 col-md-6 mb-4">
+                        <h6 class="fw-bold mb-3 text-light text-uppercase">Khám phá</h6>
+                        <ul class="list-unstyled lh-lg opacity-75">
+                            <li><a href='<%= ResolveUrl("~/Client/TrangChu.aspx") %>' class="text-white text-decoration-none">Trang chủ</a></li>
+                            <li><a href='<%= ResolveUrl("~/Client/PhimDangChieu.aspx") %>' class="text-white text-decoration-none">Phim đang chiếu</a></li>
+                            <li><a href='<%= ResolveUrl("~/Client/BaiViet.aspx") %>' class="text-white text-decoration-none">Tin tức & Sự kiện</a></li>
+                            <li><a href='<%= ResolveUrl("~/Client/About.aspx") %>' class="text-white text-decoration-none">Về chúng tôi</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Company Info -->
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h6 class="fw-bold mb-3 text-light text-uppercase">Liên hệ</h6>
+                        <ul class="list-unstyled lh-lg opacity-75">
+                            <li><i class="fa-solid fa-location-dot me-2"></i> 836 Nguyễn Hữu Thọ, Đà Nẵng</li>
+                            <li><i class="fa-solid fa-phone me-2"></i> 0236.3754.9999</li>
+                            <li><i class="fa-solid fa-envelope me-2"></i> cskh@dzcinema.vn</li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h6 class="fw-bold mb-3 text-light text-uppercase">Đăng ký nhận tin</h6>
+                        <p class="text-light opacity-75 small">Nhận thông tin về các bộ phim bom tấn và khuyến mãi mới nhất.</p>
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Email của bạn">
+                            <button class="btn btn-warning" type="button"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-secondary mb-3" />
+                <div class="text-center text-light opacity-50 small">
+                    © 2026 Bản quyền thuộc về CÔNG TY TNHH DZCINEMA. Bảo lưu mọi quyền.
+                </div>
             </div>
         </footer>
     </form>
-
 </body>
 </html>

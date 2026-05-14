@@ -15,48 +15,102 @@ namespace DoAn.Client
     {
 
         /// <summary>
-        /// txtBinhLuan control.
+        /// imgPoster control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtBinhLuan;
+        protected global::System.Web.UI.WebControls.Image imgPoster;
 
         /// <summary>
-        /// btnGui control.
+        /// hlTrailer control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnGui;
+        protected global::System.Web.UI.WebControls.HyperLink hlTrailer;
 
         /// <summary>
-        /// ddlDiem control.
+        /// ltrTenPhim control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlDiem;
+        protected global::System.Web.UI.WebControls.Literal ltrTenPhim;
 
         /// <summary>
-        /// txtDanhGia control.
+        /// ltrTheLoai control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtDanhGia;
+        protected global::System.Web.UI.WebControls.Literal ltrTheLoai;
 
         /// <summary>
-        /// btnDanhGia control.
+        /// ltrThoiLuong control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnDanhGia;
+        protected global::System.Web.UI.WebControls.Literal ltrThoiLuong;
+
+        /// <summary>
+        /// ltrNgayPhatHanh control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal ltrNgayPhatHanh;
+
+        /// <summary>
+        /// ltrQuocGia control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal ltrQuocGia;
+
+        /// <summary>
+        /// ltrDaoDien control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal ltrDaoDien;
+
+        /// <summary>
+        /// ltrMoTa control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal ltrMoTa;
+
+        /// <summary>
+        /// lblKhongCoSuatChieu control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblKhongCoSuatChieu;
+
+        /// <summary>
+        /// rptSuatChieu control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptSuatChieu;
     }
 }

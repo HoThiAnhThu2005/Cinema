@@ -1,104 +1,80 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="Ve.aspx.cs" Inherits="DoAn.Admin.Ve" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
-    <div class="card radius-10 border-top border-0 border-3 border-primary shadow-sm">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <h4 class="card-title my-1">DANH SÁCH VÉ</h4>
-        </div>
+    <div class="container-fluid">
+        <!-- Lưu mã vé đang thao tác -->
+        <asp:HiddenField ID="hdMaVe" runat="server" />
 
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-bordered table-hover align-middle">
-                    <thead class="table-primary text-center">
-                        <tr>
-                            <th>#</th>
-                            <th>Mã Vé</th>
-                            <th>Khách Hàng</th>
-                            <th>Tên Phim</th>
-                            <th>Suất Chiếu</th>
-                            <th>Giá Vé</th>
-                            <th>Ngày Đặt</th>
-                            <th>Trạng Thái</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
+        <div class="card radius-10 border-top border-0 border-3 border-primary shadow-sm mt-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="card-title my-1"><b>DANH SÁCH VÉ</b></h4>
+            </div>
 
-                    <tbody>
-                        <!-- DÒNG 1 -->
-                        <tr>
-                            <td class="text-center">1</td>
-                            <td>VE001</td>
-                            <td>Nguyễn Văn A</td>
-                            <td>Avengers: Endgame</td>
-                            <td>19:30 - 20/05/2026</td>
-                            <td>120.000 ₫</td>
-                            <td>20/05/2026</td>
-                            <td class="text-center">
-                                <span class="badge bg-success">Đã thanh toán</span>
-                            </td>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-primary text-center">
+                            <tr class="text-nowrap">
+                                <th>#</th>
+                                <th>Mã Vé</th>
+                                <th>Khách Hàng</th>
+                                <th>Tên Phim</th>
+                                <th>Suất Chiếu</th>
+                                <th>Tổng Tiền</th>
+                                <th>Ngày Đặt</th>
+                                <th>Trạng Thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
 
-                            <td class="text-center text-nowrap">
-                                <button type="button" class="btn btn-sm btn-info text-light" data-bs-toggle="modal"
-                                    data-bs-target="#capNhatModal">
-                                    Cập Nhật</button>
+                        <tbody>
+                            <asp:Repeater ID="rptVe" runat="server">
+                                <ItemTemplate>
+                                    <tr class="text-center text-nowrap">
+                                        <td><%# Container.ItemIndex + 1 %></td>
+                                        <td class="fw-bold text-danger">DZ<%# Eval("MaVe") %></td>
+                                        <td class="text-start"><%# Eval("HoTen") %></td>
+                                        <td class="text-start text-wrap" style="max-width: 200px;"><%# Eval("TenPhim") %></td>
+                                        <td><%# Eval("GioBatDau") %> - <%# Eval("NgayChieu", "{0:dd/MM/yyyy}") %></td>
+                                        <td class="fw-bold text-success"><%# Eval("TongTien", "{0:0,0}") %> ₫</td>
+                                        <td><%# Eval("NgayDat", "{0:dd/MM/yyyy HH:mm}") %></td>
+                                        <td>
+                                            <span class='badge <%# 
+                                                Eval("TrangThai").ToString() == "1" ? "bg-success" : 
+                                                (Eval("TrangThai").ToString() == "0" ? "bg-warning text-dark" : "bg-danger") 
+                                            %>'>
+                                                <%# Eval("TrangThai").ToString() == "1" ? "Đã thanh toán" : 
+                                                   (Eval("TrangThai").ToString() == "0" ? "Chưa thanh toán" : "Đã hủy") %>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <asp:LinkButton ID="btnEdit" runat="server" CssClass="btn btn-sm btn-info text-light" 
+                                                CommandArgument='<%# Eval("MaVe") %>' OnClick="btnEdit_Click">
+                                                <i class="fa-solid fa-eye"></i> Xem/Sửa
+                                            </asp:LinkButton>
 
-                                <button type="button" class="btn btn-sm btn-danger ms-2">Xóa</button>
-                            </td>
-                        </tr>
-
-                        <!-- DÒNG 2 -->
-                        <tr>
-                            <td class="text-center">2</td>
-                            <td>VE002</td>
-                            <td>Trần Thị B</td>
-                            <td>Spider-Man: No Way Home</td>
-                            <td>21:00 - 21/05/2026</td>
-                            <td>150.000 ₫</td>
-                            <td>21/05/2026</td>
-                            <td class="text-center">
-                                <span class="badge bg-warning text-dark">Chưa thanh toán</span>
-                            </td>
-
-                            <td class="text-center text-nowrap">
-                                <button type="button" class="btn btn-sm btn-info text-light"
-                                    data-bs-toggle="modal" data-bs-target="#capNhatModal">
-                                    Cập Nhật</button>
-                                <button type="button" class="btn btn-sm btn-danger ms-2">Xóa </button>
-                            </td>
-                        </tr>
-
-                        <!-- DÒNG 3 -->
-                        <tr>
-                            <td class="text-center">3</td>
-                            <td>VE003</td>
-                            <td>Lê Văn C</td>
-                            <td>Doctor Strange 2</td>
-                            <td>18:00 - 22/05/2026</td>
-                            <td>100.000 ₫</td>
-                            <td>22/05/2026</td>
-                            <td class="text-center">
-                                <span class="badge bg-danger">Đã hủy</span>
-                            </td>
-
-                            <td class="text-center text-nowrap">
-                                <button type="button" class="btn btn-sm btn-info text-light"
-                                    data-bs-toggle="modal" data-bs-target="#capNhatModal">
-                                    Cập Nhật</button>
-                                <button type="button" class="btn btn-sm btn-danger ms-2">Xóa</button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                                            <asp:LinkButton ID="btnDelete" runat="server" CssClass="btn btn-sm btn-danger ms-1" 
+                                                OnClientClick="return confirm('Bạn có chắc chắn muốn xóa vé này? Thao tác này không thể hoàn tác!');"
+                                                CommandArgument='<%# Eval("MaVe") %>' OnClick="btnDelete_Click">
+                                                <i class="fa-solid fa-trash"></i> Xóa
+                                            </asp:LinkButton>
+                                        </td>
+                                    </tr>
+                                </ItemTemplate>
+                            </asp:Repeater>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- MODAL CẬP NHẬT -->
+    <!-- MODAL CHI TIẾT & CẬP NHẬT VÉ -->
     <div class="modal fade" id="capNhatModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header bg-primary text-white">
-                    <h5 class="modal-title">CẬP NHẬT VÉ</h5>
+                    <h5 class="modal-title">CHI TIẾT VÉ: <asp:Literal ID="ltrMaVeModal" runat="server"></asp:Literal></h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
 
@@ -106,37 +82,37 @@
                     <div class="row">
                         <!-- KHÁCH HÀNG -->
                         <div class="col-lg-6 mb-3">
-                            <label class="form-label">Khách Hàng</label>
-                            <asp:TextBox ID="txtKhachHang" runat="server" CssClass="form-control"> </asp:TextBox>
+                            <label class="form-label fw-bold">Khách Hàng</label>
+                            <asp:TextBox ID="txtKhachHang" runat="server" CssClass="form-control bg-light" ReadOnly="true"></asp:TextBox>
                         </div>
 
                         <!-- SUẤT CHIẾU -->
                         <div class="col-lg-6 mb-3">
-                            <label class="form-label">Suất Chiếu </label>
-                            <asp:TextBox ID="txtSuatChieu" runat="server" CssClass="form-control"></asp:TextBox>
+                            <label class="form-label fw-bold">Suất Chiếu</label>
+                            <asp:TextBox ID="txtSuatChieu" runat="server" CssClass="form-control bg-light" ReadOnly="true"></asp:TextBox>
                         </div>
 
                         <!-- GHẾ -->
                         <div class="col-lg-6 mb-3">
-                            <label class="form-label">Ghế</label>
-                            <asp:TextBox ID="txtGhe" runat="server" CssClass="form-control"></asp:TextBox>
+                            <label class="form-label fw-bold">Ghế Đã Đặt</label>
+                            <asp:TextBox ID="txtGhe" runat="server" CssClass="form-control bg-light text-primary fw-bold" ReadOnly="true"></asp:TextBox>
                         </div>
 
                         <!-- GIÁ VÉ -->
                         <div class="col-lg-6 mb-3">
-                            <label class="form-label">Giá Vé</label>
-                            <asp:TextBox ID="txtGiaVe" runat="server" CssClass="form-control"> </asp:TextBox>
+                            <label class="form-label fw-bold">Tổng Tiền (Sau Voucher)</label>
+                            <asp:TextBox ID="txtGiaVe" runat="server" CssClass="form-control bg-light text-success fw-bold" ReadOnly="true"></asp:TextBox>
                         </div>
 
                         <!-- NGÀY ĐẶT -->
                         <div class="col-lg-6 mb-3">
-                            <label class="form-label">Ngày Đặt</label>
-                            <asp:TextBox ID="txtNgayDat" runat="server" CssClass="form-control" TextMode="Date"></asp:TextBox>
+                            <label class="form-label fw-bold">Ngày Đặt</label>
+                            <asp:TextBox ID="txtNgayDat" runat="server" CssClass="form-control bg-light" ReadOnly="true"></asp:TextBox>
                         </div>
 
                         <!-- TRẠNG THÁI -->
                         <div class="col-lg-6 mb-3">
-                            <label class="form-label">Trạng Thái</label>
+                            <label class="form-label fw-bold text-danger">Trạng Thái (Cho phép thay đổi)</label>
                             <asp:DropDownList ID="ddlTrangThai" runat="server" CssClass="form-select">
                                 <asp:ListItem Text="Chưa thanh toán" Value="0"></asp:ListItem>
                                 <asp:ListItem Text="Đã thanh toán" Value="1"></asp:ListItem>
@@ -147,11 +123,18 @@
                 </div>
 
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng </button>
-                    <asp:Button ID="btnCapNhat" runat="server"
-                        Text="Lưu Cập Nhật" CssClass="btn btn-primary" />
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <asp:Button ID="btnCapNhat" runat="server" Text="Lưu Cập Nhật" CssClass="btn btn-primary" OnClick="btnCapNhat_Click" />
                 </div>
             </div>
         </div>
     </div>
+
+    <!-- Script mở Modal -->
+    <script type="text/javascript">
+        function openModal() {
+            var myModal = new bootstrap.Modal(document.getElementById('capNhatModal'));
+            myModal.show();
+        }
+    </script>
 </asp:Content>

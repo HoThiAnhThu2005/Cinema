@@ -1,369 +1,157 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="Phim.aspx.cs" Inherits="DoAn.Admin.Phim" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="container-fluid mt-3">
+        <!-- HiddenField để lưu ID phim khi Sửa/Xóa -->
+        <asp:HiddenField ID="hdMaPhim" runat="server" />
 
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12">
-                <div class="card radius-10 border-top border-0 border-3 border-info">
-                    <!-- Header -->
-                    <div class="card-header d-flex justify-content-between">
-                        <h4 class="mt-2"><b>DANH SÁCH PHIM</b></h4>
-                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addModal">Thêm phim</button>
-                    </div>
+        <div class="card radius-10 border-top border-0 border-3 border-primary shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center py-3">
+                <h4 class="card-title my-1 fw-bold">DANH SÁCH PHIM</h4>
+               <asp:LinkButton ID="btnMoModalThem" runat="server" CssClass="btn btn-primary fw-bold" 
+                    OnClick="btnMoModalThem_Click" CausesValidation="false">
+                    <i class="fa-solid fa-plus me-1"></i> Thêm phim mới
+                </asp:LinkButton>
+            </div>
 
-                    <!-- Body -->
-                    <div class="card-body table-responsive">
-                        <!-- Table -->
-                        <div class="table-responsive">
-                            <table class="table table-bordered table-hover">
-                                <thead>
-                                    <tr class="bg-primary text-light text-nowrap">
-                                        <th class="text-center">#</th>
-                                        <th class="text-center">Tên Phim</th>
-                                        <th class="text-center">Hình Ảnh</th>
-                                        <th class="text-center">Đạo Diễn</th>
-                                        <th class="text-center">Ngày Phát Hành</th>
-                                        <th class="text-center">Quốc Gia</th>
-                                        <th class="text-center">Trạng Thái</th>
-                                        <th class="text-center">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-
-                                    <!-- PHIM 1 -->
-                                    <tr>
-                                        <th class="align-middle text-center">1</th>
-                                        <td class="align-middle text-wrap">Địa Đạo: Mặt Trời Trong Bóng Tối</td>
-                                        <td class="align-middle">
-                                            <img src="https://riocinemas.vn/Areas/Admin/Content/Fileuploads/images/poster%20web/2025/T4/SCDB.jpg"
-                                                class="img-fluid" style="width: 100px; height: 100px; object-fit: cover;" />
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-primary text-center text-nowrap">
+                            <tr>
+                                <th>#</th>
+                                <th>Poster</th>
+                                <th>Tên Phim</th>
+                                <th>Thể Loại</th>
+                                <th>Thời Lượng</th>
+                                <th>Khởi Chiếu</th>
+                                <th>Trạng Thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <asp:Repeater ID="rptPhim" runat="server">
+                                <ItemTemplate>
+                                    <tr class="text-center">
+                                        <td><%# Container.ItemIndex + 1 %></td>
+                                        <td>
+                                           <img src='<%# ResolveUrl(Eval("HinhAnh").ToString()) %>' alt="Poster" class="rounded shadow-sm" style="width: 60px; height: 85px; object-fit: cover;" />
                                         </td>
-
-                                        <td class="align-middle">Bùi Thạc Chuyên</td>
-                                        <td class="align-middle text-center">2025-04-04</td>
-                                        <td class="align-middle text-center">Việt Nam</td>
-
-                                        <td class="align-middle text-center text-nowrap" style="width: 140px;">
-                                            <button type="button" class="btn btn-success w-100 text-light">Đang Chiếu</button>
+                                        <td class="text-start fw-bold text-primary" style="max-width: 200px;"><%# Eval("TenPhim") %></td>
+                                        <td><%# Eval("TheLoai") %></td>
+                                        <td><%# Eval("ThoiLuong") %> phút</td>
+                                        <td><%# Eval("NgayPhatHanh", "{0:dd/MM/yyyy}") %></td>
+                                        <td>
+                                            <span class='badge <%# Eval("TrangThai").ToString() == "2" ? "bg-success" : (Eval("TrangThai").ToString() == "1" ? "bg-info text-dark" : "bg-secondary") %>'>
+                                                <%# Eval("TrangThai").ToString() == "2" ? "Đang chiếu" : (Eval("TrangThai").ToString() == "1" ? "Sắp chiếu" : "Ngưng chiếu") %>
+                                            </span>
                                         </td>
-
-                                        <td class="align-middle text-center text-nowrap" style="width: 220px;">
-                                            <button type="button" class="btn btn-secondary me-2" data-bs-toggle="modal" data-bs-target="#chiTietModal">
-                                                Chi Tiết</button>
-
-                                            <button type="button" class="btn btn-info text-light me-2"
-                                                data-bs-toggle="modal" data-bs-target="#updateModal">
-                                                Cập nhật</button>
-
-                                            <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">Xóa </button>
-                                        </td>
-                                    </tr>
-
-                                    <!-- PHIM 2 -->
-                                    <tr>
-                                        <th class="align-middle text-center">2</th>
-                                        <td class="align-middle text-wrap">Lật Mặt 8: Vòng Tay Nắng</td>
-
-                                        <td class="align-middle">
-                                            <img src="https://image-worker.momocdn.net/img/77210013985876184-lm81.png?size=M&referer=cinema.momocdn.net"
-                                                class="img-fluid" style="width: 100px; height: 100px; object-fit: cover;" />
-                                        </td>
-
-                                        <td class="align-middle">Lý Hải</td>
-                                        <td class="align-middle text-center">2025-04-25 </td>
-
-                                        <td class="align-middle text-center">Việt Nam </td>
-
-                                        <td class="align-middle text-center text-nowrap">
-                                            <button class="btn btn-success w-100 text-light">Chưa Chiếu </button>
-                                        </td>
-
-                                        <td class="align-middle text-center text-nowrap">
-                                            <button class="btn btn-secondary me-2" data-bs-toggle="modal"
-                                                data-bs-target="#chiTietModal">
-                                                Chi Tiết</button>
-
-                                            <button class="btn btn-info text-light me-2" data-bs-toggle="modal"
-                                                data-bs-target="#updateModal">
-                                                Cập nhật</button>
-                                            <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">Xóa</button>
+                                        <td class="text-nowrap">
+                                            <asp:LinkButton ID="btnEdit" runat="server" CssClass="btn btn-sm btn-info text-white" 
+                                                CommandArgument='<%# Eval("MaPhim") %>' OnClick="btnEdit_Click">
+                                                <i class="fa-solid fa-pen-to-square"></i> Sửa
+                                            </asp:LinkButton>
+                                            
+                                            <asp:LinkButton ID="btnDelete" runat="server" CssClass="btn btn-sm btn-danger ms-1" 
+                                                OnClientClick="return confirm('Bạn có chắc chắn muốn xóa bộ phim này?');"
+                                                CommandArgument='<%# Eval("MaPhim") %>' OnClick="btnDelete_Click">
+                                                <i class="fa-solid fa-trash"></i> Xóa
+                                            </asp:LinkButton>
                                         </td>
                                     </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+                                </ItemTemplate>
+                            </asp:Repeater>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
 
-        <!-- ================= MODAL THÊM ================= -->
-
-        <div class="modal fade" id="addModal" tabindex="-1">
-            <div class="modal-dialog modal-xl">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Thêm Phim Mới</h5>
-
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <!-- MODAL THÊM/SỬA PHIM -->
+        <div class="modal fade" id="phimModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-xl"> <!-- Dùng modal-xl cho rộng -->
+                <div class="modal-content border-0 shadow-lg">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title fw-bold">
+                            <asp:Literal ID="ltrModalTitle" runat="server" Text="THÊM PHIM MỚI"></asp:Literal>
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
 
-                    <div class="modal-body">
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Tên Phim</label>
-
-                                <asp:TextBox ID="txtTenPhim" runat="server"
-                                    CssClass="form-control"></asp:TextBox>
+                    <div class="modal-body p-4 bg-light">
+                        <div class="row g-3">
+                            <!-- Cột Trái -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Tên phim <span class="text-danger">*</span></label>
+                                <asp:TextBox ID="txtTenPhim" runat="server" CssClass="form-control"></asp:TextBox>
+                            </div>
+                            
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold">Thể loại <span class="text-danger">*</span></label>
+                                <asp:TextBox ID="txtTheLoai" runat="server" CssClass="form-control" placeholder="VD: Hành động, Hài..."></asp:TextBox>
                             </div>
 
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Hình Ảnh</label>
-
-                                <asp:TextBox ID="txtHinhAnh" runat="server"
-                                    CssClass="form-control"></asp:TextBox>
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold">Thời lượng (Phút) <span class="text-danger">*</span></label>
+                                <asp:TextBox ID="txtThoiLuong" runat="server" CssClass="form-control" TextMode="Number"></asp:TextBox>
                             </div>
 
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label">Đạo Diễn</label>
-
-                                <asp:TextBox ID="txtDaoDien" runat="server"
-                                    CssClass="form-control"></asp:TextBox>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Đạo diễn</label>
+                                <asp:TextBox ID="txtDaoDien" runat="server" CssClass="form-control"></asp:TextBox>
                             </div>
 
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label">Quốc Gia</label>
-
-                                <asp:TextBox ID="txtQuocGia" runat="server"
-                                    CssClass="form-control"></asp:TextBox>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Quốc gia</label>
+                                <asp:TextBox ID="txtQuocGia" runat="server" CssClass="form-control"></asp:TextBox>
                             </div>
 
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label">Ngày Phát Hành</label>
-                                <asp:TextBox ID="txtNgayPhatHanh" runat="server"
-                                    TextMode="Date" CssClass="form-control"></asp:TextBox>
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold">Link Hình ảnh (Poster) <span class="text-danger">*</span></label>
+                                <asp:TextBox ID="txtHinhAnh" runat="server" CssClass="form-control" placeholder="Nhập URL hình ảnh"></asp:TextBox>
                             </div>
 
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Thể Loại</label>
-                                <asp:TextBox ID="txtTheLoai" runat="server"
-                                    CssClass="form-control"></asp:TextBox>
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold">Link Trailer (YouTube)</label>
+                                <asp:TextBox ID="txtTrailer" runat="server" CssClass="form-control" placeholder="VD: https://www.youtube.com/embed/..."></asp:TextBox>
                             </div>
 
-                            <div class="col-md-3 mb-3">
-                                <label class="form-label">Thời Lượng</label>
-                                <asp:TextBox ID="txtThoiLuong" runat="server"
-                                    TextMode="Number" CssClass="form-control"></asp:TextBox>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Ngày phát hành</label>
+                                <asp:TextBox ID="txtNgayPhatHanh" runat="server" CssClass="form-control" TextMode="Date"></asp:TextBox>
                             </div>
 
-                            <div class="col-md-3 mb-3">
-                                <label class="form-label">Trạng Thái</label>
-                                <asp:DropDownList ID="ddlTrangThai" runat="server" CssClass="form-select">
-                                    <asp:ListItem Text="Ngừng Chiếu" Value="0"></asp:ListItem>
-                                    <asp:ListItem Text="Sắp Chiếu" Value="1"></asp:ListItem>
-                                    <asp:ListItem Text="Đang Chiếu" Value="2"></asp:ListItem>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Trạng thái <span class="text-danger">*</span></label>
+                                <asp:DropDownList ID="ddlTrangThai" runat="server" CssClass="form-select border-primary">
+                                    <asp:ListItem Text="Sắp chiếu" Value="1"></asp:ListItem>
+                                    <asp:ListItem Text="Đang chiếu" Value="2"></asp:ListItem>
+                                    <asp:ListItem Text="Ngưng chiếu" Value="0"></asp:ListItem>
                                 </asp:DropDownList>
                             </div>
 
-                            <div class="col-md-12 mb-3">
-                                <label class="form-label">Mô Tả</label>
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold">Nội dung / Mô tả</label>
                                 <asp:TextBox ID="txtMoTa" runat="server" CssClass="form-control" TextMode="MultiLine" Rows="4"></asp:TextBox>
                             </div>
-
-                            <div class="col-md-12 mb-3">
-                                <label class="form-label">Trailer</label>
-                                <asp:TextBox ID="txtTrailer" runat="server" CssClass="form-control"></asp:TextBox>
-                            </div>
                         </div>
                     </div>
 
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng </button>
-                        <asp:Button ID="btnThemMoi" runat="server" Text="Thêm mới" CssClass="btn btn-primary" />
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= MODAL UPDATE ================= -->
-
-        <div class="modal fade" id="updateModal" tabindex="-1">
-            <div class="modal-dialog modal-xl">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Cập Nhật Thông Tin Phim</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-
-                    <div class="modal-body">
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Tên Phim</label>
-                                <asp:TextBox ID="txtphim" runat="server" CssClass="form-control"></asp:TextBox>
-                            </div>
-
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Hình Ảnh</label>
-                                <asp:TextBox ID="TextBox2" runat="server" CssClass="form-control"></asp:TextBox>
-                            </div>
-
-                            <div class="col-md-3 mb-3">
-                                <label class="form-label">Đạo Diễn</label>
-                                <asp:TextBox ID="TextBox3" runat="server" CssClass="form-control"></asp:TextBox>
-                            </div>
-
-                            <div class="col-md-5 mb-3">
-                                <label class="form-label">Diễn Viên</label>
-                                <asp:TextBox ID="txtDienVien" runat="server" CssClass="form-control"></asp:TextBox>
-                            </div>
-
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label">Nhà Sản Xuất</label>
-                                <asp:TextBox ID="txtNhaSanXuat" runat="server" CssClass="form-control"></asp:TextBox>
-                            </div>
-
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label">Quốc Gia</label>
-                                <asp:TextBox ID="TextBox4" runat="server" CssClass="form-control"></asp:TextBox>
-                            </div>
-
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label">Ngôn Ngữ</label>
-                                <asp:TextBox ID="txtNgonNgu" runat="server" CssClass="form-control"></asp:TextBox>
-                            </div>
-
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label">Ngày Phát Hành</label>
-                                <asp:TextBox ID="TextBox5" runat="server" TextMode="Date" CssClass="form-control"> </asp:TextBox>
-                            </div>
-
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Thể Loại</label>
-                                <asp:TextBox ID="TextBox6" runat="server" CssClass="form-control"></asp:TextBox>
-                            </div>
-
-                            <div class="col-md-3 mb-3">
-                                <label class="form-label">Thời Lượng</label>
-                                <asp:TextBox ID="TextBox7" runat="server" TextMode="Number" CssClass="form-control"> </asp:TextBox>
-                            </div>
-
-                            <div class="col-md-3 mb-3">
-                                <label class="form-label">Trạng Thái</label>
-                                <asp:DropDownList ID="DropDownList1" runat="server" CssClass="form-select">
-                                    <asp:ListItem Text="Ngừng Chiếu" Value="0"></asp:ListItem>
-                                    <asp:ListItem Text="Sắp Chiếu" Value="1"></asp:ListItem>
-                                    <asp:ListItem Text="Đang Chiếu" Value="2"></asp:ListItem>
-                                </asp:DropDownList>
-                            </div>
-
-                            <div class="col-md-12 mb-3">
-                                <label class="form-label">Mô Tả</label>
-                                <asp:TextBox ID="TextBox8" runat="server" TextMode="MultiLine" Rows="3" CssClass="form-control"></asp:TextBox>
-                            </div>
-
-                            <div class="col-md-12 mb-3">
-                                <label class="form-label">Trailer</label>
-                                <asp:TextBox ID="TextBox9" runat="server" CssClass="form-control"></asp:TextBox>
-                            </div>
-
-                        </div>
-                    </div>
-
-                    <div class="modal-footer">
+                    <div class="modal-footer bg-white">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                        <asp:Button ID="btnCapNhat" runat="server" Text="Cập nhật" CssClass="btn btn-success" />
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= MODAL DELETE ================= -->
-
-        <div class="modal fade" id="deleteModal" tabindex="-1">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Xóa Phim</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-
-                    <div class="modal-body">
-                        <div class="alert alert-danger">Bạn có chắc chắn muốn xóa phim này?</div>
-                    </div>
-
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                        <asp:Button ID="btnXoa" runat="server" Text="Xác nhận" CssClass="btn btn-danger" />
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= MODAL CHI TIẾT ================= -->
-
-        <div class="modal fade" id="chiTietModal" tabindex="-1">
-            <div class="modal-dialog modal-xl">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Chi Tiết Phim</h5>
-                        <button type="button" class="btn-close" ata-bs-dismiss="modal"></button>
-                    </div>
-
-                    <div class="modal-body">
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <div class="ratio ratio-16x9 shadow-lg overflow-hidden" style="height: 400px;">
-                                    <iframe src="https://www.youtube.com/embed/xh6IDHjvytU" allowfullscreen></iframe>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row mt-3">
-                            <div class="col-lg-4 text-center shadow-lg rounded">
-                                <img src="https://riocinemas.vn/Areas/Admin/Content/Fileuploads/images/poster%20web/2025/T4/SCDB.jpg"
-                                    class="img-fluid rounded mt-3" style="max-height: 300px;" />
-                            </div>
-
-                            <div class="col-lg-8">
-                                <table class="table table-bordered">
-                                    <tbody>
-                                        <tr>
-                                            <th style="width: 35%;">Tên Phim</th>
-                                            <td>Địa Đạo: Mặt Trời Trong Bóng Tối</td>
-                                        </tr>
-
-                                        <tr>
-                                            <th>Đạo Diễn</th>
-                                            <td>Bùi Thạc Chuyên</td>
-                                        </tr>
-
-                                        <tr>
-                                            <th>Thể Loại</th>
-                                            <td>Lịch sử, Chiến tranh</td>
-                                        </tr>
-
-                                        <tr>
-                                            <th>Thời Lượng</th>
-                                            <td>128 phút</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-
-                            <div class="col-lg-12 shadow-lg rounded mt-3">
-                                <h5 class="mt-2">Nội dung phim</h5>
-                                <p>Địa Đạo: Mặt Trời Trong Bóng Tối là dự án điện ảnh kỷ niệm 50 năm hòa bình thống nhất đất nước... </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                        <asp:Button ID="btnLuu" runat="server" Text="Lưu dữ liệu phim" CssClass="btn btn-primary fw-bold" OnClick="btnLuu_Click" />
                     </div>
                 </div>
             </div>
         </div>
 
     </div>
+
+    <!-- Script mở Modal -->
+    <script type="text/javascript">
+        function openModal() {
+            var myModal = new bootstrap.Modal(document.getElementById('phimModal'));
+            myModal.show();
+        }
+    </script>
 </asp:Content>

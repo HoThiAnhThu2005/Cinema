@@ -1,94 +1,29 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/Client/Site.Master" AutoEventWireup="true" CodeBehind="BaiViet.aspx.cs" Inherits="DoAn.Client.BaiViet" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
-
-    <style>
-        body {
-            background: #f5f5f5;
-        }
-
-        .movie-card img {
-            height: 400px;
-            object-fit: cover;
-        }
-
-        .movie-card {
-            transition: 0.3s;
-        }
-
-            .movie-card:hover {
-                transform: translateY(-5px);
-            }
-
-        .carousel-item img {
-            height: 600px;
-            object-fit: cover;
-        }
-
-        .movie-item {
-            transition: transform 0.3s, box-shadow 0.3s;
-            overflow: hidden;
-            height: 100%;
-        }
-
-            .movie-item:hover {
-                transform: translateY(-8px);
-                box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-            }
-
-                .movie-item:hover .btn-overlay {
-                    opacity: 1;
-                }
-
-        .btn-overlay {
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-    </style>
-    <div class="container-fluid p-0 mt-4">
-        <div class="row g-0">
-            <div class="col-lg-6 pe-2">
-                <div class="card">
-                    <div class="row mt-4 mx-2">
-                        <div class="col-lg-12">
-                            <div class="card mb-3">
-                                <asp:Image ID="Image1" runat="server"
-                                    ImageUrl="https://cdn2.tuoitre.vn/zoom/700_390/2018/6/11/photo1528694960482-1528694960482702383188.jpg"
-                                    CssClass="card-img-top" />
-                                <div class="card-body">
-                                    <h5 class="card-title">Thế giới khủng long và câu hỏi về sự ngạo mạn của loài người </h5>
-                                    <p class="card-text">
-                                        TTO - Đạo diễn Steven Spielberg đã quyết định xoá xổ công viên khủng long trong tập phim thứ 5 Thế giới khủng long: vương quốc sụp đổ để mang những sinh vật khổng lồ này đi vào xã hội loài người.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <h5 class="mt-3">Các Bài Viết Khác</h5>
-                <hr />
-                <div class="row g-2">
+    <div class="container py-4">
+        <div class="row">
+            <!-- CỘT TRÁI: DANH SÁCH BÀI VIẾT CHÍNH -->
+            <div class="col-lg-8 mb-4">
+                <h4 class="fw-bold mb-3 border-bottom pb-2">TIN TỨC - KHUYẾN MÃI</h4>
+                
+                <div class="row g-4">
                     <asp:Repeater ID="Repeater1" runat="server">
                         <ItemTemplate>
-                            <div class="col-lg-6 d-flex">
-                                <div class="card w-100">
-                                    <img src='<%# Eval("HinhAnh") %>'
-                                        class="card-img-top"
-                                        alt="" />
-
+                            <div class="col-md-6">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <img src='<%# Eval("HinhAnh") %>' class="card-img-top" style="height: 200px; object-fit: cover;" alt="Hình bài viết" />
                                     <div class="card-body">
-                                        <h6 class="card-title">
-                                            <%# Eval("TieuDe") %> </h6>
-
-                                        <p class="card-text">
-                                            <small>
-                                                <%# Eval("MoTa") %>
-                                            </small>
+                                        <small class="text-muted"><i class="fa-regular fa-clock"></i> <%# Eval("NgayDang", "{0:dd/MM/yyyy}") %></small>
+                                        <h5 class="card-title fw-bold mt-2 text-primary text-truncate" title='<%# Eval("TieuDe") %>'>
+                                            <%# Eval("TieuDe") %>
+                                        </h5>
+                                        <p class="card-text text-muted" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                                            <%# Eval("MoTa") %>
                                         </p>
+                                    </div>
+                                    <div class="card-footer bg-white border-0">
+                                        <button class="btn btn-outline-danger btn-sm">Xem chi tiết <i class="fa-solid fa-angle-right"></i></button>
                                     </div>
                                 </div>
                             </div>
@@ -97,38 +32,27 @@
                 </div>
             </div>
 
-            <div class="col-lg-6 ps-2">
-                <div class="card p-3">
+            <!-- CỘT PHẢI: BÀI VIẾT MỚI NHẤT -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm p-3 sticky-top" style="top: 20px;">
+                    <h5 class="fw-bold mb-3 border-bottom pb-2 text-danger">TIN MỚI NHẤT</h5>
+                    
                     <asp:Repeater ID="Repeater2" runat="server">
                         <ItemTemplate>
-                            <div class="col-lg-12 d-flex justify-content-between mb-3">
-                                <div class="card w-100">
-                                    <div class="row g-0">
-                                        <div class="col-lg-5">
-                                            <img src='<%# Eval("HinhAnh") %>'
-                                                class="img-fluid w-100"
-                                                style="height: 150px; object-fit: cover;" />
-                                        </div>
-
-                                        <div class="col-lg-7">
-                                            <div class="card-body">
-                                                <h5 class="text-truncate">
-                                                    <%# Eval("TieuDe") %>
-                                                </h5>
-                                                <p class="mb-0">
-                                                    <%# Eval("MoTa") %>
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
+                            <div class="d-flex mb-3 align-items-center">
+                                <img src='<%# Eval("HinhAnh") %>' class="rounded me-3" style="width: 80px; height: 60px; object-fit: cover;" />
+                                <div>
+                                    <h6 class="mb-1 text-dark fw-bold text-truncate" style="max-width: 200px;" title='<%# Eval("TieuDe") %>'>
+                                        <%# Eval("TieuDe") %>
+                                    </h6>
+                                    <small class="text-muted"><%# Eval("NgayDang", "{0:dd/MM/yyyy}") %></small>
                                 </div>
                             </div>
-                            <hr />
                         </ItemTemplate>
                     </asp:Repeater>
+                    
                 </div>
             </div>
         </div>
     </div>
-
 </asp:Content>

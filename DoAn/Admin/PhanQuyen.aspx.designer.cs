@@ -15,6 +15,24 @@ namespace DoAn.Admin
     {
 
         /// <summary>
+        /// hdMaChucVuDangChon control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdMaChucVuDangChon;
+
+        /// <summary>
+        /// hdMaChucVuSua control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdMaChucVuSua;
+
+        /// <summary>
         /// txtTimKiem control.
         /// </summary>
         /// <remarks>
@@ -22,6 +40,15 @@ namespace DoAn.Admin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtTimKiem;
+
+        /// <summary>
+        /// rptChucVu control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptChucVu;
 
         /// <summary>
         /// lblChucVuDangChon control.
@@ -49,6 +76,33 @@ namespace DoAn.Admin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblTongChucNang;
+
+        /// <summary>
+        /// rptKhoChucNang control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptKhoChucNang;
+
+        /// <summary>
+        /// rptQuyenDaCap control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptQuyenDaCap;
+
+        /// <summary>
+        /// ltrModalTitle control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal ltrModalTitle;
 
         /// <summary>
         /// txtTenChucVu control.

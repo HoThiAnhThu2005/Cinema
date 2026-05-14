@@ -177,8 +177,9 @@
 
                                         <asp:CheckBox ID="chkDongY"
                                             runat="server"
-                                            CssClass="form-check-input" />
-
+                                            CssClass="form-check-input" 
+                                            OnClick="chkDongY_Click" />
+                                            
                                         <label class="form-check-label ms-2">
                                             Tôi đồng ý điều khoản sử dụng của DZCinema
                                        
@@ -196,8 +197,10 @@
                                         <asp:Button ID="btnDangKy"
                                             runat="server"
                                             Text="Đăng Ký"
-                                            CssClass="btn btn-success btn-lg fw-bold" />
-
+                                            CssClass="btn btn-success btn-lg fw-bold" 
+                                            OnClick="btnDangKy_Click" 
+                                            />
+                                            
                                     </div>
 
                                 </div>

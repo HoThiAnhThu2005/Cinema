@@ -1,9 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
+using DoAn;
 
 namespace DoAn.Client
 {
@@ -11,7 +7,13 @@ namespace DoAn.Client
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            if (!IsPostBack)
+            {
+                // Lấy danh sách phim sắp chiếu, sắp xếp theo ngày phát hành gần nhất
+                string sql = "SELECT * FROM Phim WHERE TrangThai = 1 ORDER BY NgayPhatHanh ASC";
+                Repeater1.DataSource = DBAccess.docDTable(sql);
+                Repeater1.DataBind();
+            }
         }
     }
 }

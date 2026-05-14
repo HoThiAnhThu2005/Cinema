@@ -15,48 +15,93 @@ namespace DoAn.Client
     {
 
         /// <summary>
-        /// btnThem1 control.
+        /// hdMaSuatChieu control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnThem1;
+        protected global::System.Web.UI.WebControls.HiddenField hdMaSuatChieu;
 
         /// <summary>
-        /// btnThem2 control.
+        /// hdGheDaChon control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnThem2;
+        protected global::System.Web.UI.WebControls.HiddenField hdGheDaChon;
 
         /// <summary>
-        /// txtVoucher control.
+        /// hdTongTienGhe control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtVoucher;
+        protected global::System.Web.UI.WebControls.HiddenField hdTongTienGhe;
 
         /// <summary>
-        /// btnVoucher control.
+        /// hdDanhSachDichVu control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnVoucher;
+        protected global::System.Web.UI.WebControls.HiddenField hdDanhSachDichVu;
 
         /// <summary>
-        /// btnThanhToan control.
+        /// ltrSoDoGhe control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnThanhToan;
+        protected global::System.Web.UI.WebControls.Literal ltrSoDoGhe;
+
+        /// <summary>
+        /// rptDichVu control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptDichVu;
+
+        /// <summary>
+        /// ltrTenPhim control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal ltrTenPhim;
+
+        /// <summary>
+        /// ltrThongTinSuat control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal ltrThongTinSuat;
+
+        /// <summary>
+        /// ltrTenPhong control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal ltrTenPhong;
+
+        /// <summary>
+        /// btnTiepTuc control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnTiepTuc;
     }
 }

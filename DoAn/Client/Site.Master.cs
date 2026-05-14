@@ -1,9 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace DoAn.Client
 {
@@ -11,7 +6,22 @@ namespace DoAn.Client
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (!IsPostBack)
+            {
+                if (Session["MaNguoiDung"] != null)
+                {
+                    phChuaDangNhap.Visible = false;
+                    phDaDangNhap.Visible = true;
 
+                    string[] arrName = Session["HoTen"].ToString().Split(' ');
+                    ltrTenKhach.Text = arrName[arrName.Length - 1]; // Lấy Tên
+                }
+                else
+                {
+                    phChuaDangNhap.Visible = true;
+                    phDaDangNhap.Visible = false;
+                }
+            }
         }
     }
 }

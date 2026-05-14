@@ -134,8 +134,7 @@
 
                         <div class="card movie-card shadow-sm h-100">
 
-                            <img src='<%# Eval("HinhAnh") %>'
-                                class="card-img-top" />
+                            <img src='<%# ResolveUrl(Eval("HinhAnh").ToString()) %>' alt="Poster" ... />
 
                             <div class="card-body d-flex flex-column">
 
@@ -220,14 +219,14 @@
                         <div class="card w-100 shadow-sm"
                             style="background-color: rgb(255,242,242);">
 
-                            <img src='<%# Eval("HinhAnh") %>'
+                            <img src='<%# ResolveUrl(Eval("HinhAnh").ToString()) %>' alt="Poster" ... />
                                 class="card-img-top"
                                 style="height: 350px; object-fit: cover;" />
 
                             <div class="card-body">
 
                                 <span class="badge bg-info mb-2">
-                                    <%# Eval("NgayKhoiChieu") %>
+                                    <%# Eval("NgayPhatHanh") %>
                                 </span>
 
                                 <h5 class="card-title text-warning fw-bold">

@@ -1,9 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace DoAn.Admin
 {
@@ -11,7 +6,18 @@ namespace DoAn.Admin
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            if (!IsPostBack)
+            {
+                
+                if (Session["MaNguoiDung"] == null || Session["MaChucVu"] == null)
+                {
+                    Response.Redirect("~/Client/DangNhap.aspx");
+                }
+                else
+                {
+                    ltrAdminName.Text = Session["HoTen"].ToString();
+                }
+            }
         }
     }
 }
